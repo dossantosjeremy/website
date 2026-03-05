@@ -17,8 +17,4 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ],
-  "functions": {
-    "api/auth.js": { "runtime": "nodejs18.x" },
-    "api/callback.js": { "runtime": "nodejs18.x" }
-  }
 }
