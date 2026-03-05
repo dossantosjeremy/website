@@ -1,0 +1,184 @@
+---
+layout: layouts/base.njk
+---
+{% include "password-gate.njk" %}
+
+<!-- Case study header (dark) -->
+<section class="bg-brand-dark text-white py-16 lg:py-24">
+  <div class="container-site">
+    <!-- Breadcrumb -->
+    <nav class="mb-8" aria-label="breadcrumb">
+      <a href="/work" class="font-body text-sm text-white/50 hover:text-white transition-colors duration-150 inline-flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+        </svg>
+        All work
+      </a>
+    </nav>
+
+    <!-- Category tag -->
+    <span class="tag-dark mb-5 inline-block">{{ category }}</span>
+
+    <!-- Title -->
+    <h1 class="font-heading font-extrabold text-3xl lg:text-5xl text-white mb-6 max-w-3xl">
+      {{ title }}
+    </h1>
+
+    <!-- Meta grid -->
+    <div class="flex flex-wrap gap-8 mt-8">
+      <div>
+        <p class="font-body text-xs uppercase tracking-wider text-white/40 mb-1">Client</p>
+        <p class="font-heading font-semibold text-base text-white">{{ client }}</p>
+      </div>
+      <div>
+        <p class="font-body text-xs uppercase tracking-wider text-white/40 mb-1">Year</p>
+        <p class="font-heading font-semibold text-base text-white">{{ year }}</p>
+      </div>
+      <div>
+        <p class="font-body text-xs uppercase tracking-wider text-white/40 mb-1">My role</p>
+        <p class="font-heading font-semibold text-base text-white">{{ role }}</p>
+      </div>
+    </div>
+
+    <!-- Tags -->
+    {% if tags %}
+    <div class="flex flex-wrap gap-2 mt-6">
+      {% for tag in tags %}
+      <span class="tag-dark">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Hero image -->
+{% if heroImage %}
+<div class="w-full bg-brand-light">
+  <img
+    src="{{ heroImage }}"
+    alt="{{ title }} — hero image"
+    class="w-full max-h-[600px] object-cover"
+    loading="eager"
+  >
+</div>
+{% endif %}
+
+<!-- Overview grid -->
+<section class="section bg-brand-light">
+  <div class="container-site">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-card p-6">
+        <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-2">Challenge</p>
+        <p class="font-body text-base text-brand-text leading-relaxed">{{ challenge | truncate(120) }}</p>
+      </div>
+      <div class="bg-white rounded-card p-6">
+        <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-2">Approach</p>
+        <p class="font-body text-base text-brand-text leading-relaxed">{{ approach | default("Mixed-methods research combined with iterative design validation.") | truncate(120) }}</p>
+      </div>
+      <div class="bg-white rounded-card p-6">
+        <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-2">My role</p>
+        <p class="font-body text-base text-brand-text leading-relaxed">{{ role }}</p>
+      </div>
+      <div class="bg-white rounded-card p-6">
+        <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-2">Key outcome</p>
+        <p class="font-body text-base text-brand-text leading-relaxed font-semibold">{{ outcome }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The challenge -->
+{% if challenge %}
+<section class="section bg-white">
+  <div class="container-site max-w-3xl">
+    <h2 class="font-heading font-bold text-2xl lg:text-3xl text-brand-text mb-6">The Challenge</h2>
+    <p class="font-body text-body-lg text-brand-text leading-relaxed">{{ challenge }}</p>
+  </div>
+</section>
+{% endif %}
+
+<!-- Body (markdown) -->
+<article class="section bg-white pt-0">
+  <div class="container-site max-w-3xl">
+    <div class="cs-prose">
+      {{ content | safe }}
+    </div>
+  </div>
+</article>
+
+<!-- Outcomes -->
+{% if outcomes and outcomes.length %}
+<section class="section bg-brand-light">
+  <div class="container-site">
+    <h2 class="font-heading font-bold text-2xl lg:text-3xl text-brand-text mb-10 text-center">Results</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-{{ outcomes.length if outcomes.length <= 4 else 4 }} gap-6">
+      {% for item in outcomes %}
+      <div class="cs-outcome-card">
+        <p class="cs-outcome-metric">{{ item.metric }}</p>
+        <p class="cs-outcome-label">{{ item.label }}</p>
+        <p class="cs-outcome-desc">{{ item.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Reflection -->
+{% if reflection %}
+<section class="section bg-white">
+  <div class="container-site max-w-3xl">
+    <h2 class="font-heading font-bold text-2xl lg:text-3xl text-brand-text mb-6">What I Learned</h2>
+    <p class="font-body text-body-lg text-brand-text leading-relaxed">{{ reflection }}</p>
+  </div>
+</section>
+{% endif %}
+
+<!-- Prev / Next navigation -->
+<nav class="bg-brand-light border-t border-gray-100">
+  <div class="container-site py-8 flex items-center justify-between gap-4">
+    {% set prevItem = collections.caseStudies | getPreviousCollectionItem(page) %}
+    {% set nextItem = collections.caseStudies | getNextCollectionItem(page) %}
+
+    {% if prevItem %}
+    <a href="{{ prevItem.url }}" class="group flex items-center gap-3 text-brand-text hover:text-brand-blue transition-colors duration-150">
+      <svg class="w-5 h-5 transition-transform duration-150 group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+      </svg>
+      <div>
+        <p class="font-body text-xs text-brand-muted">Previous</p>
+        <p class="font-heading font-semibold text-base">{{ prevItem.data.title }}</p>
+      </div>
+    </a>
+    {% else %}
+    <div></div>
+    {% endif %}
+
+    {% if nextItem %}
+    <a href="{{ nextItem.url }}" class="group flex items-center gap-3 text-right text-brand-text hover:text-brand-blue transition-colors duration-150">
+      <div>
+        <p class="font-body text-xs text-brand-muted">Next</p>
+        <p class="font-heading font-semibold text-base">{{ nextItem.data.title }}</p>
+      </div>
+      <svg class="w-5 h-5 transition-transform duration-150 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+      </svg>
+    </a>
+    {% endif %}
+  </div>
+</nav>
+
+<!-- CTA -->
+<section class="section bg-brand-blue text-white text-center">
+  <div class="container-site max-w-2xl">
+    <h2 class="font-heading font-extrabold text-2xl lg:text-4xl mb-4">
+      Like what you see?
+    </h2>
+    <p class="font-body text-lg text-white/80 mb-8">
+      Let's talk about what I can do for your team.
+    </p>
+    <a href="{{ site.calendly }}" target="_blank" rel="noopener noreferrer" class="btn-outline-white">
+      Book a free 30-min call
+    </a>
+  </div>
+</section>

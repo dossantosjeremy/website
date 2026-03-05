@@ -1,0 +1,146 @@
+# Decap CMS Configuration
+# Replace YOUR_GITHUB_USERNAME/YOUR_REPO_NAME with your actual values
+# Replace YOUR_VERCEL_DOMAIN with your Vercel deployment URL (e.g. jeremydossantos.vercel.app)
+
+backend:
+  name: github
+  repo: dossantosjeremy/website
+  branch: main
+  base_url: https://YOUR_VERCEL_DOMAIN.vercel.app
+  auth_endpoint: /api/auth
+
+# Where media files are stored (relative to project root)
+media_folder: "images/work"
+# Path used in the front-end when referencing uploaded images
+public_folder: "/images/work"
+
+# Slug settings
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+collections:
+  - name: "case_studies"
+    label: "Case Studies"
+    label_singular: "Case Study"
+    folder: "src/case-studies"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    preview_path: "/work/{{slug}}"
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+        hint: "Full project title, e.g. 'Glovo Search Redesign'"
+
+      - label: "Client"
+        name: "client"
+        widget: "string"
+        hint: "Company name, e.g. 'Glovo'"
+
+      - label: "Year"
+        name: "year"
+        widget: "number"
+        value_type: "int"
+        min: 2010
+        max: 2030
+        default: 2024
+
+      - label: "My Role"
+        name: "role"
+        widget: "string"
+        hint: "e.g. 'Lead UX Researcher'"
+
+      - label: "Sort Order"
+        name: "order"
+        widget: "number"
+        value_type: "int"
+        min: 1
+        max: 99
+        default: 99
+        hint: "Lower numbers appear first (1 = top of list)"
+
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "UX Research", value: "UX Research" }
+          - { label: "UX Design", value: "UX Design" }
+          - { label: "AI Automation", value: "AI Automation" }
+
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        hint: "Method or deliverable tags, e.g. 'Moderated Testing', 'Diary Study'"
+
+      - label: "One-line Outcome"
+        name: "outcome"
+        widget: "string"
+        hint: "Short result shown on work cards, e.g. 'Improved search success rate by 23%'"
+
+      - label: "Cover Image"
+        name: "coverImage"
+        widget: "image"
+        hint: "Card thumbnail shown on the work index page (recommended: 800×500px)"
+
+      - label: "Hero Image"
+        name: "heroImage"
+        widget: "image"
+        hint: "Full-width banner image on the case study page (recommended: 1440×600px)"
+
+      - label: "Password Protected"
+        name: "passwordProtected"
+        widget: "boolean"
+        default: false
+        hint: "Enable to require a password before viewing this case study"
+
+      - label: "Case Password"
+        name: "casePassword"
+        widget: "string"
+        required: false
+        hint: "Only used when 'Password Protected' is enabled. Share this password with clients."
+
+      - label: "Coming Soon"
+        name: "coming_soon"
+        widget: "boolean"
+        default: false
+        hint: "Show a placeholder card instead of linking to the case study"
+
+      - label: "The Challenge"
+        name: "challenge"
+        widget: "text"
+        hint: "1–3 sentence description of the business/user problem (shown in the overview grid)"
+
+      - label: "Research / Design Approach"
+        name: "approach"
+        widget: "string"
+        hint: "Short summary of your methodology (shown in the overview grid)"
+
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        hint: "Full case study narrative — use ## headings, bullet lists, and > blockquotes for pull quotes"
+
+      - label: "Outcomes"
+        name: "outcomes"
+        widget: "list"
+        hint: "Key metrics shown as large-number cards at the bottom of the case study"
+        fields:
+          - label: "Metric"
+            name: "metric"
+            widget: "string"
+            hint: "e.g. '+23%' or '−35%' or '18'"
+          - label: "Label"
+            name: "label"
+            widget: "string"
+            hint: "e.g. 'Search success rate'"
+          - label: "Description"
+            name: "description"
+            widget: "string"
+            hint: "e.g. 'Measured 90 days post-launch vs prior baseline'"
+
+      - label: "What I Learned"
+        name: "reflection"
+        widget: "text"
+        hint: "Honest reflection on the project — shown at the end of the case study"

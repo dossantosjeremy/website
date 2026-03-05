@@ -1,0 +1,245 @@
+---
+layout: layouts/base.njk
+title: About
+description: Jérémy Dos Santos — freelance UX Researcher, Designer and AI Automation specialist based in Madrid, Spain.
+---
+
+<!-- Hero -->
+<section class="bg-brand-dark text-white py-20 lg:py-28">
+  <div class="container-site">
+    <h1 class="font-heading font-extrabold text-4xl lg:text-6xl text-white mb-4 leading-tight">
+      About me
+    </h1>
+    <p class="font-body text-body-lg text-white/60">Researcher. Designer. Automator.</p>
+  </div>
+</section>
+
+<!-- Bio -->
+<section class="section bg-white">
+  <div class="container-site">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <!-- Photo placeholder -->
+      <div class="order-2 lg:order-1">
+        <div class="aspect-[4/5] bg-brand-light rounded-card overflow-hidden">
+          <img
+            src="/images/jeremy-headshot.jpg"
+            alt="Jérémy Dos Santos — UX Researcher and AI Automation specialist"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.parentElement.classList.add('flex', 'items-center', 'justify-center'); this.parentElement.innerHTML='<p class=\'font-body text-brand-muted text-sm\'>Photo coming soon</p>'"
+          >
+        </div>
+      </div>
+      <!-- Bio text -->
+      <div class="order-1 lg:order-2">
+        <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-text mb-6">
+          I help product teams understand their users — and automate the rest.
+        </h2>
+        <div class="space-y-5 font-body text-body-lg text-brand-muted leading-relaxed">
+          <p>
+            I started my career in cognitive neuroscience — studying how the brain processes information and makes decisions. That scientific training shaped how I approach research: form hypotheses, design studies to test them, let the evidence guide you.
+          </p>
+          <p>
+            I've spent the last eight years applying that mindset to product teams. At Renault and Stellantis, I worked on in-vehicle digital experiences across European markets. At Glovo, I led research for marketplace and search features in Spain, Latin America, and beyond. At HP, I redesigned an enterprise financing portal used by IT buyers across six countries.
+          </p>
+          <p>
+            In parallel, I've spent the last few years deep in AI automation — building systems that save teams hours of manual work using tools like n8n, Make.com, and the OpenAI API. What started as personal projects became client work when teams realised how much time they were wasting on repetitive processes.
+          </p>
+          <p>
+            I'm based in Madrid, work in English, Spanish, French, and German, and am available for remote engagements globally.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href="{{ site.calendly }}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Book a discovery call
+          </a>
+          <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            View LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Career Timeline -->
+<section class="section bg-brand-light">
+  <div class="container-site max-w-3xl">
+    <h2 class="font-heading font-bold text-3xl lg:text-4xl text-brand-text mb-12">Career timeline</h2>
+    <div class="relative">
+      <!-- Vertical line -->
+      <div class="absolute left-5 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+
+      <div class="space-y-10">
+        <!-- Freelance -->
+        <div class="relative flex items-start gap-8 pl-14">
+          <div class="absolute left-0 w-10 h-10 bg-brand-blue rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div class="pb-2">
+            <span class="font-body text-xs uppercase tracking-wider text-brand-muted">2024 — Present</span>
+            <h3 class="font-heading font-bold text-xl text-brand-text mt-1 mb-2">Freelance UX Researcher, Designer &amp; AI Automation</h3>
+            <p class="font-body text-brand-muted">Working with product teams across Europe on UX research studies, design projects, and AI automation builds. Clients include HP and a range of scale-up and enterprise teams.</p>
+          </div>
+        </div>
+
+        <!-- HP -->
+        <div class="relative flex items-start gap-8 pl-14">
+          <div class="absolute left-0 w-10 h-10 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div class="pb-2">
+            <span class="font-body text-xs uppercase tracking-wider text-brand-muted">2023</span>
+            <h3 class="font-heading font-bold text-xl text-brand-text mt-1 mb-2">Senior UX Researcher &amp; Designer · HP</h3>
+            <p class="font-body text-brand-muted">Embedded researcher/designer on HP's enterprise financing portal. Led 18-person research programme across 6 countries and 4 languages. Redesigned 3 critical flows, reducing support call volume by 35%.</p>
+          </div>
+        </div>
+
+        <!-- Glovo -->
+        <div class="relative flex items-start gap-8 pl-14">
+          <div class="absolute left-0 w-10 h-10 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div class="pb-2">
+            <span class="font-body text-xs uppercase tracking-wider text-brand-muted">2021 — 2023</span>
+            <h3 class="font-heading font-bold text-xl text-brand-text mt-1 mb-2">Lead UX Researcher · Glovo</h3>
+            <p class="font-body text-brand-muted">Led user research for Glovo's marketplace and search experience, covering Spain, Italy, and Latin America. Introduced the team's first diary study programme and research repository. Key contributor to the search redesign project.</p>
+          </div>
+        </div>
+
+        <!-- PSA / Stellantis -->
+        <div class="relative flex items-start gap-8 pl-14">
+          <div class="absolute left-0 w-10 h-10 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div class="pb-2">
+            <span class="font-body text-xs uppercase tracking-wider text-brand-muted">2018 — 2021</span>
+            <h3 class="font-heading font-bold text-xl text-brand-text mt-1 mb-2">UX Researcher · PSA Group / Stellantis</h3>
+            <p class="font-body text-brand-muted">Conducted user research for connected car and in-vehicle infotainment systems across European markets. Specialised in multilingual research (EN/FR/ES/DE) for Peugeot, Citroën, and Opel/Vauxhall brands.</p>
+          </div>
+        </div>
+
+        <!-- Renault -->
+        <div class="relative flex items-start gap-8 pl-14">
+          <div class="absolute left-0 w-10 h-10 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-brand-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div class="pb-2">
+            <span class="font-body text-xs uppercase tracking-wider text-brand-muted">2016 — 2018</span>
+            <h3 class="font-heading font-bold text-xl text-brand-text mt-1 mb-2">Junior UX Researcher · Renault</h3>
+            <p class="font-body text-brand-muted">Started career as a UX researcher on Renault's digital products. Ran my first international research programmes and developed the multilingual research expertise that has defined my career since.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Languages + Skills -->
+<section class="section bg-white">
+  <div class="container-site">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <!-- Languages -->
+      <div>
+        <h2 class="font-heading font-bold text-3xl text-brand-text mb-8">Languages</h2>
+        <div class="space-y-5">
+          <div class="flex items-center gap-4">
+            <span class="text-2xl">🇫🇷</span>
+            <div>
+              <p class="font-heading font-semibold text-brand-text">French</p>
+              <p class="font-body text-sm text-brand-muted">Native</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-2xl">🇪🇸</span>
+            <div>
+              <p class="font-heading font-semibold text-brand-text">Spanish</p>
+              <p class="font-body text-sm text-brand-muted">Fluent (C1)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-2xl">🇬🇧</span>
+            <div>
+              <p class="font-heading font-semibold text-brand-text">English</p>
+              <p class="font-body text-sm text-brand-muted">Professional (C2)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-2xl">🇩🇪</span>
+            <div>
+              <p class="font-heading font-semibold text-brand-text">German</p>
+              <p class="font-body text-sm text-brand-muted">Intermediate (B2) — research with interpreter</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div>
+        <h2 class="font-heading font-bold text-3xl text-brand-text mb-8">Skills &amp; tools</h2>
+        <div class="space-y-6">
+          <div>
+            <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-3">Research methods</p>
+            <div class="flex flex-wrap gap-2">
+              {% set researchSkills = ["Moderated usability testing", "Diary studies", "Semi-structured interviews", "Tree testing", "Card sorting", "Surveys", "Affinity mapping", "Concept testing", "Journey mapping", "Persona development"] %}
+              {% for skill in researchSkills %}
+                <span class="tag">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div>
+            <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-3">Design tools</p>
+            <div class="flex flex-wrap gap-2">
+              {% set designSkills = ["Figma", "FigJam", "Wireframing", "Prototyping", "Design systems", "Accessibility (WCAG 2.1)", "Dev handoff"] %}
+              {% for skill in designSkills %}
+                <span class="tag">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div>
+            <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-3">Automation stack</p>
+            <div class="flex flex-wrap gap-2">
+              {% set autoSkills = ["n8n", "Make.com", "Python", "OpenAI API", "REST APIs", "Webhooks", "Airtable", "Notion API", "Google Sheets", "Zapier"] %}
+              {% for skill in autoSkills %}
+                <span class="tag">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div>
+            <p class="font-body text-xs uppercase tracking-wider text-brand-muted mb-3">Research tools</p>
+            <div class="flex flex-wrap gap-2">
+              {% set toolSkills = ["UserTesting", "Maze", "Optimal Workshop", "Lookback", "Dovetail", "Miro", "Qualtrics", "Typeform"] %}
+              {% for skill in toolSkills %}
+                <span class="tag">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section bg-brand-blue text-white text-center">
+  <div class="container-site max-w-2xl">
+    <h2 class="font-heading font-extrabold text-2xl lg:text-4xl mb-4">
+      Want to work together?
+    </h2>
+    <p class="font-body text-lg text-white/80 mb-8">
+      Book a free 30-minute call and let's figure out if I'm the right fit for what you're trying to solve.
+    </p>
+    <a href="{{ site.calendly }}" target="_blank" rel="noopener noreferrer" class="btn-outline-white">
+      Book a free 30-min call
+    </a>
+  </div>
+</section>

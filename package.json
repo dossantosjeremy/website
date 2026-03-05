@@ -1,0 +1,17 @@
+{
+  "name": "jeremydossantos-site",
+  "version": "1.0.0",
+  "description": "Freelance consultant website for Jérémy Dos Santos",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./_site/css/output.css --minify",
+    "build:11ty": "eleventy",
+    "build": "npm run build:11ty && npm run build:css",
+    "dev": "concurrently \"tailwindcss -i ./src/input.css -o ./_site/css/output.css --watch\" \"eleventy --serve\""
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "markdown-it": "^14.1.0",
+    "tailwindcss": "^3.4.0",
+    "concurrently": "^8.2.0"
+  }
+}
